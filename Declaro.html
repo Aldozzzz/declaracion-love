@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Algo importante que decirte 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+    }
+
+    .section {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #startBtn {
+      background-color: #e91e63;
+      color: white;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: relative;
+    }
+
+    .question, #confession {
+      display: none;
+    }
+
+    #confession {
+      font-size: 1.3em;
+      margin-top: 20px;
+      color: #e91e63;
+      background-color: #fff0f5;
+      padding: 30px;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    /* Heart animation */
+    .heart {
+      position: fixed;
+      color: red;
+      font-size: 20px;
+      animation: float 2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5);
+      }
+    }
+
+    /* Floating hearts background */
+    .floating-heart {
+      position: fixed;
+      font-size: 20px;
+      color: pink;
+      animation: floatHeart 5s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section" id="welcome">
+    <h1>Hola... 😊</h1>
+    <p>Hoy quiero contarte algo especial...</p>
+    <button id="startBtn">¿Me dejas contarte?</button>
+  </div>
+
+  <div class="section question" id="question1">
+    <h2>Pregunta 1:</h2>
+    <p>¿Te gusta cuando alguien se preocupa por ti?</p>
+    <button onclick="nextQuestion(2)">Sí, claro 🥺</button>
+    <button onclick="nextQuestion(2)">Obvio que sí 💖</button>
+  </div>
+
+  <div class="section question" id="question2">
+    <h2>Pregunta 2:</h2>
+    <p>¿Crees que alguien puede gustarte sin que te des cuenta?</p>
+    <button onclick="nextQuestion(3)">Sí... 🤔</button>
+    <button onclick="nextQuestion(3)">¡Puede ser! 👀</button>
+  </div>
+
+  <div class="section question" id="question3">
+    <h2>Última pregunta...</h2>
+    <p>¿Quieres saber quién no ha podido dejar de pensar en ti?</p>
+    <button id="yesBtn" onclick="showConfession()">Sí 😳</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="section" id="confession">
+    <h2>🎉 Sorpresa 🎉</h2>
+    <p>
+      Bueno... aquí va: <br><br>
+      💌 <strong>¡Me gustas!</strong> 💌 <br><br>
+      Desde hace tiempo he querido decírtelo, pero no encontraba la manera... <br>
+      Así que hice esta pequeña página para ti 🥹<br><br>
+      Ojalá esto te saque una sonrisa... y quién sabe, tal vez podamos hablar más sobre esto algún día. 💬💖<br><br>
+      Con cariño,<br>🌸 Alguien que te piensa más de lo que imaginas.
+    </p>
+  </div>
+
+  <script>
+    const hearts = ["❤️", "💖", "💕", "💘", "💝"];
+
+    document.body.addEventListener("click", function(e) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    });
+
+    document.getElementById("startBtn").onclick = function () {
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("question1").style.display = "block";
+    };
+
+    function nextQuestion(num) {
+      const prev = document.getElementById("question" + (num - 1));
+      const next = document.getElementById("question" + num);
+      if (prev) prev.style.display = "none";
+      if (next) next.style.display = "block";
+    }
+
+    function showConfession() {
+      document.getElementById("question3").style.display = "none";
+      document.getElementById("confession").style.display = "block";
+    }
+
+    // Button that avoids mouse
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * 300) - 150;
+      const y = Math.floor(Math.random() * 300) - 150;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
